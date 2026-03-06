@@ -1,0 +1,91 @@
+[project]
+name = "datagenie-backend"
+version = "0.1.0"
+description = "AI-powered data analytics backend"
+requires-python = ">=3.12"
+dependencies = [
+    # Web framework
+    "fastapi>=0.115.0",
+    "uvicorn[standard]>=0.34.0",
+    "python-multipart>=0.0.18",
+    "websockets>=13.0",
+
+    # Data processing
+    "pyarrow>=18.0.0",
+    "polars>=1.20.0",
+    "duckdb>=1.2.0",
+
+    # CSV handling
+    "clevercsv>=0.8.0",
+    "chardet>=5.0.0",
+
+    # Excel handling
+    "openpyxl>=3.1.0",
+
+    # PDF handling
+    "unstructured[pdf]>=0.16.0",
+
+    # Database connectivity
+    "connectorx>=0.4.0",
+    "sqlalchemy>=2.0.0",
+
+    # LLM integration
+    "anthropic>=0.42.0",
+    "openai>=1.60.0",
+    "instructor>=1.7.0",
+    "ollama>=0.4.0",
+    "tiktoken>=0.8.0",
+
+    # Task queue
+    "celery[redis]>=5.4.0",
+    "redis>=5.0.0",
+
+    # Statistical analysis
+    "scipy>=1.14.0",
+    "scikit-learn>=1.6.0",
+    "statsmodels>=0.14.0",
+    "numpy>=2.0.0",
+
+    # Export
+    "kaleido>=0.2.1",
+    "plotly>=6.0.0",
+
+    # Utilities
+    "pydantic>=2.10.0",
+    "pydantic-settings>=2.7.0",
+    "python-dotenv>=1.0.0",
+    "structlog>=24.0.0",
+    "uuid7>=0.1.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+    "pytest-asyncio>=0.24.0",
+    "pytest-cov>=6.0.0",
+    "httpx>=0.28.0",
+    "ruff>=0.9.0",
+    "mypy>=1.14.0",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src"]
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "N", "W", "UP", "B", "SIM"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]

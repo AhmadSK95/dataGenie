@@ -1,0 +1,60 @@
+# === Environment & Secrets (NEVER commit) ===
+.env
+.env.local
+.env.*.local
+*.env
+!.env.example
+
+# === Python ===
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+.venv/
+*.egg-info/
+dist/
+build/
+.eggs/
+*.egg
+
+# === Node.js ===
+node_modules/
+.next/
+out/
+.vercel
+
+# === Data (user data should never be committed) ===
+backend/data/
+*.parquet
+*.duckdb
+*.duckdb.wal
+app.db
+
+# === IDE & AI Tools ===
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+.agent/
+.agents/
+.claude/
+skills-lock.json
+
+# === Testing ===
+.coverage
+htmlcov/
+.pytest_cache/
+
+# === Build artifacts ===
+*.log
+.ruff_cache/
+.mypy_cache/
+tsconfig.tsbuildinfo
+
+# === Docker ===
+docker-compose.override.yml
